@@ -1,0 +1,568 @@
+# Notas de las tres bibliotecas de War Head: van en el fichero en 0xC668 y el traslado las lleva a 0xE990
+B 0xE990 ===== BIBLIOTECA DE SONIDO: 0xE990-0xECFF =====
+L 0xE990 suena Pone el sonido A, de 1 a 8
+L 0xE993 engancha_sonido
+L 0xE996 pon_tira Pone la tira HL en el canal A. El juego solo la usa por dentro
+D 0xE999 0xE99C v_sonido Parado (1, pararlo; FF, parado), ritmo (0: a cada interrupcion) y su cuenta
+D 0xE99C 0xE9B1 v_canales Tres fichas de siete bytes, canales C, B y A: cuanto dura la nota, cuanto lleva, por donde va, donde empieza y volumen
+F 0xE99C 7
+L 0xE9B1 suena_cuerpo
+C 0xE9B3 la tabla empieza en EB04: el sonido 1 es el primero
+C 0xE9B9 tres bytes por sonido
+C 0xE9BC en que canal
+C 0xE9BE donde empieza la tira
+C 0xE9C2 la pone
+L 0xE9C8 engancha_cuerpo
+C 0xE9C8 R#7 = 38: tres tonos, sin ruido
+C 0xE9CF los tres bytes de "jp E9F3"
+C 0xE9D2 H.TIMI: lo que llama la BIOS en cada interrupcion
+C 0xE9DA la cuenta, al tope
+C 0xE9E0 la tira muda
+C 0xE9E3 en los tres canales
+L 0xE9F3 cada_interrupcion El motor: una vez por interrupcion
+C 0xE9F3 fila 7: F4, F5, ESC, TAB, STOP, BS, SELECT y RETURN
+C 0xE9F8 las ocho a la vez?
+C 0xE9FB TRUCO: callarlo todo
+L 0xEA00 mira_parado
+C 0xEA06 ya esta parado
+C 0xEA0B parado
+C 0xEA0F R#7 = FF: los tres canales cerrados
+C 0xEA14 un "ret" en el gancho: ya no vuelve a sonar nada hasta cargar otra vez el juego
+L 0xEA1A mira_ritmo
+C 0xEA20 0 y 0: siempre toca
+L 0xEA25 motor
+C 0xEA27 la primera ficha
+C 0xEA2B B: 3, canal C; 2, B; 1, A
+L 0xEA2D motor_canal
+C 0xEA2D dura lo que tenia que durar?
+C 0xEA33 no
+C 0xEA36 nota nueva
+C 0xEA3A por donde va
+C 0xEA41 FF: vuelta a empezar. Ninguna tira lo usa
+C 0xEA45 donde empezaba
+L 0xEA52 motor_silencio
+C 0xEA53 0: silencio
+C 0xEA56 R#8, 9 o 10: el volumen
+C 0xEA58 a cero
+L 0xEA5F motor_fin
+C 0xEA5F FE: se acabo
+C 0xEA66 se queda para siempre a punto de acabar la nota
+L 0xEA6C motor_ruido
+C 0xEA6C FD: ruido
+C 0xEA77 el byte siguiente, el tono del ruido
+C 0xEA78 R#6
+C 0xEA7D R#7 = 1C: tono en A y B, y ruido solo en el C
+C 0xEA84 el volumen
+L 0xEA8F motor_tono
+C 0xEA8F FC: otra vez tonos. Ninguna tira lo usa
+C 0xEA93 R#7 = 38
+L 0xEA9C motor_nota
+C 0xEA9C la 1 es la primera de la tabla
+C 0xEA9D HL, su periodo
+C 0xEAA0 R#0, 2 o 4: el bajo
+C 0xEAAA y el alto
+C 0xEAAF volumen 15
+L 0xEAB8 motor_duracion
+C 0xEABE el byte que sigue: cuantas interrupciones
+C 0xEAC3 y la nota siguiente
+L 0xEACA motor_otro
+C 0xEACA una mas
+C 0xEACD la ficha siguiente
+L 0xEAD7 periodo_nota HL = 0xEC40 + 2 x A
+D 0xEAE2 0xEAE5 salto_del_gancho Los tres bytes que se copian en H.TIMI: jp E9F3
+L 0xEAE5 pon_tira_cuerpo
+C 0xEAE6 con los registros de cambio
+C 0xEAE7 1, canal C; 2, B; 3, A
+C 0xEAEC las fichas, menos siete
+L 0xEAEF pon_tira_busca
+C 0xEAF2 ya no esta parado
+C 0xEAF6 duracion 0
+C 0xEAFA y cuenta 0: empieza en la interrupcion que viene
+C 0xEAFB por donde va
+C 0xEAFF y donde empieza
+D 0xEB04 0xEB1C tabla_sonidos Ocho sonidos: canal (1, C; 2, B; 3, A) y tira
+F 0xEB04 1,w1,1,w1,1,w1,1,w1,1,w1,1,w1,1,w1,1,w1
+D 0xEB1C 0xEB5D tira_1_fase Parejas de nota y duracion; 0, silencio; FE, fin
+F 0xEB1C 16
+D 0xEB5D 0xEBA0 tira_2_nave_de_regalo
+F 0xEB5D 16
+D 0xEBA0 0xEBD1 tira_3_disparo
+F 0xEBA0 16
+D 0xEBD1 0xEC00 tira_4_rueda
+F 0xEBD1 16
+D 0xEC00 0xEC13 tira_5_tipo_2
+D 0xEC13 0xEC26 tira_6_aro_segundo_tiro
+D 0xEC26 0xEC35 tira_7_aro_primer_tiro
+D 0xEC35 0xEC38 tira_8_jugador FD 14: ruido, durante 32 interrupciones; sigue en la muda
+D 0xEC38 0xEC3B tira_muda Silencio y fin
+D 0xEC3B 0xEC40 resto_de_tira Sin uso: 31 01 30 01 2F, tres notas que bajan sin final: el trozo de otra tira que no pisa la tabla
+D 0xEC40 0xED00 periodos 96 notas: ocho octavas de doce
+F 0xEC40 w12
+B 0xED00 ===== BIBLIOTECA DE SPRITES, AZAR, CIFRAS Y LETRAS: 0xED00-0xEF34 =====
+L 0xED00 anima Pasa el dibujo si le toca y lo pinta
+L 0xED03 azar Un numero de la tabla, en A
+L 0xED06 suma_cifras Seis cifras de DE sobre las de HL
+L 0xED09 resta_cifras Seis cifras de DE menos de las de HL
+L 0xED0C pinta_texto Las letras de HL hasta un 0
+L 0xED0F pinta_texto_var Lo mismo, con la cadena que el BASIC pasa en DE a una USR (largo y direccion). El juego no lo usa
+L 0xED12 pinta_cifras Siete cifras: la de delante y seis, sin los ceros de la izquierda
+L 0xED15 sprites_a_vram
+D 0xED18 0xED20 v_ficha La ficha en curso: Y, X, ritmo, cuenta, animacion (dos), paso y numero de sprite
+D 0xED20 0xED24 v_modo Como se pinta (0, por nombres; 1, sprite; 2, a los patrones), la ficha de fondo (dos, para los modos 0 y 2) y por donde va el azar
+F 0xED20 1,2,1
+L 0xED24 anima_cuerpo
+C 0xED26 la tira de dibujos
+C 0xED2A el ritmo
+C 0xED32 toca cambiar?
+C 0xED35 aun no. Tampoco se pinta: un sprite solo se mueve en la pantalla cuando cambia de dibujo
+L 0xED38 anima_pinta
+C 0xED3A el modo
+C 0xED40 1: sprite
+C 0xED44 2: a los patrones
+L 0xED48 anima_paso
+C 0xED48 la cuenta, a cero
+C 0xED4F el dibujo siguiente
+C 0xED50 ocho por tira
+C 0xED5C FF: vuelta a empezar
+C 0xED60 (A = 0)
+L 0xED64 anima_sal
+L 0xED68 anima_nombres Modo 0: borra donde estaba y pone la ficha por nombres. El juego no lo usa
+L 0xED7E anima_sprite
+C 0xED7E que dibujo le toca
+C 0xED82 64 dibujos
+C 0xED8A el numero de sprite
+C 0xED93 Y y X
+C 0xED99 sus cuatro atributos a la VRAM
+L 0xED9E anima_patrones Modo 2: borra donde estaba y pinta letras. El juego no lo usa
+L 0xEDB4 dibujo_del_paso HL = el dibujo que toca de la tira
+L 0xEDBE borra_anterior Repone una ficha en la casilla guardada en ED21. Solo para los modos 0 y 2
+L 0xEDD1 sprites_a_vram_cuerpo
+C 0xEDD4 64
+L 0xEDD6 sprite_a_vram
+C 0xEDD8 de este dibujo
+C 0xEDDB a este sitio
+C 0xEDDF 0: con su color
+C 0xEDE2 32 bytes a la tabla de sprites
+L 0xEDEB azar_cuerpo
+C 0xEDED por donde va
+C 0xEDF3 la tabla
+C 0xEDF7 64 numeros y vuelta a empezar
+C 0xEDFD el numero. No hay mas azar que este
+D 0xEE01 0xEE41 tabla_azar 64 numeros
+F 0xEE01 16
+L 0xEE41 suma_cuerpo
+C 0xEE44 por la ultima cifra
+C 0xEE4A seis cifras
+L 0xEE4D suma_cifra
+C 0xEE4F una y otra
+C 0xEE50 pasa de 9?
+C 0xEE55 me llevo una
+C 0xEE57 y diez menos
+L 0xEE59 suma_guarda
+L 0xEE62 resta_cuerpo
+C 0xEE65 por la ultima cifra
+C 0xEE6C seis
+L 0xEE6E resta_cifra
+C 0xEE71 una menos otra
+C 0xEE72 menos de 0?
+C 0xEE77 pido una
+C 0xEE79 y diez mas
+L 0xEE7B resta_guarda
+L 0xEE84 cifras_cuerpo
+C 0xEE86 guarda el modo
+C 0xEE8A la cifra de delante: la septima
+C 0xEE8D modo 0: de 8 en 8
+C 0xEE90 siete
+L 0xEE9C cifras_ceros
+C 0xEE9E otro cero?
+C 0xEEA1 un hueco
+C 0xEEA7 columna siguiente
+C 0xEEAF la ultima se pinta aunque sea 0
+L 0xEEB4 cifras_pinta
+C 0xEEB8 el 0 es la letra 4
+C 0xEEBD la pinta
+C 0xEEC3 columna siguiente
+D 0xEED5 0xEED6 v_cifras Cuantas quedan
+L 0xEED6 texto_var
+C 0xEED6 el BASIC deja la direccion de la cadena detras de su largo
+L 0xEEDC texto
+C 0xEEDE guarda el modo
+C 0xEEE4 modo 0
+L 0xEEE7 texto_letra
+C 0xEEEB 0: se acabo
+C 0xEEEE minusculas?
+C 0xEEF2 a mayusculas
+L 0xEEF4 texto_hueco
+C 0xEEF4 un espacio es la letra 0
+L 0xEEFB texto_cifra
+C 0xEEFF los 0 a 9, letras 4 a 13; . y / caen en 2 y 3: huecos
+L 0xEF03 texto_mayuscula
+C 0xEF03 A a Z, letras 14 a 39; [ . \ ! ] ? y ^ (C)
+L 0xEF05 texto_pinta
+C 0xEF08 la pinta
+C 0xEF0E columna siguiente
+C 0xEF10 32: se acabo la fila
+C 0xEF14 a la columna 0...
+C 0xEF1C ...de la siguiente
+L 0xEF1F texto_fin
+L 0xEF27 letra_a_vram Pinta una letra con el juego de letras y vuelve al de dibujos
+C 0xEF27 0xADF8, las letras
+C 0xEF2C a los patrones
+C 0xEF2F 0xAFF8, los dibujos
+D 0xEF35 0xEF80 resto_del_fuente RESTO: un trozo del fuente de la biblioteca de graficos, como texto: 11L: EX DE,HL / JP 0059H / ; / SUB12: LD A,(PATTNO) ... Es el final de la rutina de 0xF25E y el principio de la de 0xF26C
+F 0xEF35 14,9,2,21,8,7,7,7
+B 0xEF80 ===== BIBLIOTECA DE GRAFICOS: 0xEF80-0xF27A. Trabaja con las variables de 0xEF98 =====
+L 0xEF80 ficha_a_patrones Copia la ficha EF9D al sitio EF9F de los patrones y colores
+L 0xEF83 dibujo_a_sprite Copia el dibujo EF9F al sprite EF9D
+L 0xEF86 pon_ficha Pone la ficha EF9D en la casilla EF99
+L 0xEF89 pon_plano Pone un plano entero de fichas. El juego no lo usa: el suyo lo pinta 0x9105
+L 0xEF8C pon_sprite Atributos del sprite EF9D: donde (EF99) y que dibujo (EF9F)
+L 0xEF8F pon_letra Pinta el dibujo de sprite o letra EF9F en la casilla EF99
+L 0xEF92 lee_casilla Que ficha hay en la casilla EF99. El juego no lo usa
+L 0xEF95 lee_patrones Lee una ficha de la VRAM a la memoria. El juego no lo usa
+D 0xEF98 0xEFA5 v_graficos Modo (bit 0, 16 x 16; bit 1, por nombres; bit 2, dibujo de 16 x 16; bit 3, plano en DE), fila y columna, alto y ancho, ficha, dibujo, color (0, el suyo), sentido y juego de dibujos
+F 0xEF98 1,2,2,w2,1,1,w1
+L 0xEFA5 ficha_a_patrones_cuerpo
+C 0xEFA5 solo si va por nombres
+C 0xEFA9 donde esta la ficha
+C 0xEFAD a donde va
+C 0xEFB4 los patrones
+C 0xEFB8 y 0x2000 mas alla...
+C 0xEFBE ...sus colores, 32 bytes despues
+L 0xEFC7 copia_8_o_32
+C 0xEFC7 de 8 en 8 son 8 bytes
+C 0xEFCF de 16 en 16, 32
+L 0xEFD2 copia_a_vram
+L 0xEFD6 pon_ficha_cuerpo
+C 0xEFD6 directo a los patrones?
+C 0xEFDC la casilla, en la tabla de nombres
+C 0xEFE7 cuatro nombres por ficha
+L 0xEFE9 pon_ficha_nombre
+C 0xEFEF de 8 en 8, uno y basta
+L 0xEFF4 pon_ficha_16
+C 0xEFF4 a la fila de abajo
+C 0xEFF8 arriba a la izquierda
+C 0xEFFC el nombre + 2, arriba a la derecha: van en columnas, como los sprites
+C 0xF005 el + 1, abajo a la izquierda
+C 0xF00C y el + 3, abajo a la derecha
+L 0xF010 lee_casilla_cuerpo
+C 0xF010 solo por nombres
+C 0xF017 lee el nombre
+C 0xF01B de 16 en 16?
+C 0xF021 entre cuatro
+L 0xF025 lee_casilla_deja
+L 0xF029 ficha_directa Sentido 0: a la VRAM con los colores de la ficha
+L 0xF02F lee_patrones_cuerpo Sentido 1: de la VRAM a la memoria
+L 0xF036 pon_letra_cuerpo Sentido 2: a la VRAM con un color para todo
+L 0xF03B a_los_patrones
+C 0xF03B solo si no va por nombres
+C 0xF03F la casilla, en los patrones
+C 0xF046 letra o ficha?
+C 0xF04A donde esta la ficha
+L 0xF050 pon_letra_busca
+C 0xF050 donde esta el dibujo, y su color
+C 0xF054 un color pedido?
+C 0xF05A si no, el suyo
+C 0xF05B a los cuatro bits de arriba: el del dibujo; el fondo, 0
+L 0xF062 a_los_patrones_2
+C 0xF06D bit 2: de 16 en 16
+L 0xF073 a_los_patrones_ficha
+L 0xF078 a_los_patrones_16
+C 0xF078 dos columnas
+L 0xF07A a_los_patrones_columna
+C 0xF07D la mitad de arriba
+C 0xF081 ocho bytes mas
+C 0xF087 casilla de abajo, menos lo ya andado
+C 0xF08E la mitad de abajo
+C 0xF092 y a la columna de al lado, una fila mas arriba
+L 0xF0A4 a_los_patrones_8 Ocho bytes de patrones y ocho de colores
+C 0xF0A7 pasa de 0x1800?
+C 0xF0AF se sale de los patrones: nada
+C 0xF0B2 ocho bytes
+C 0xF0B5 los patrones
+C 0xF0B9 los colores, 0x2000 mas alla
+C 0xF0BF en la ficha, 32 bytes despues
+C 0xF0CC una letra?
+L 0xF0D5 a_los_patrones_color
+C 0xF0D5 un solo color
+C 0xF0D9 los ocho bytes iguales
+L 0xF0DC a_los_patrones_fin
+L 0xF0DF dibujo_a_sprite_cuerpo
+C 0xF0DF a donde va
+C 0xF0E3 de donde sale, y su color
+C 0xF0E8 un color pedido?
+C 0xF0EC no
+L 0xF0EF dibujo_a_sprite_color
+C 0xF0F3 A = 32: sprites de 16 x 16
+C 0xF0F9 a la VRAM
+C 0xF102 el color se apunta en una tabla...
+C 0xF107 ...por numero de sprite
+L 0xF109 pon_sprite_cuerpo
+C 0xF109 Y y X
+C 0xF10D su sitio en la tabla de atributos
+C 0xF112 Y
+C 0xF117 X
+C 0xF11E de 16 x 16?
+C 0xF123 el nombre va de cuatro en cuatro
+L 0xF127 pon_sprite_nombre
+C 0xF129 el nombre
+C 0xF133 la tabla de colores
+C 0xF13A el color
+L 0xF13E pon_plano_cuerpo
+C 0xF13E bit 3: DE ya es el plano; si no, la cadena que el BASIC pasa a una USR
+L 0xF14A pon_plano_empieza
+C 0xF14D cuantas filas
+L 0xF151 pon_plano_fila
+C 0xF153 cuantas columnas
+L 0xF157 pon_plano_ficha
+C 0xF15A que ficha
+C 0xF161 la pone
+C 0xF16A una o dos columnas mas
+L 0xF185 es_de_16 NZ si la ficha es de 16 x 16
+C 0xF188 bit 0 del modo
+L 0xF18B es_por_nombres NZ si se trabaja con la tabla de nombres
+C 0xF190 bit 1 del modo
+L 0xF193 donde_ficha HL = donde esta la ficha EF9D en la memoria
+C 0xF198 de 8 en 8
+C 0xF19A 64 bytes por ficha
+L 0xF19F donde_ficha_x64
+L 0xF1A4 donde_ficha_8
+C 0xF1A4 el cuarto que toca: 64 bytes por cada ficha entera de antes y 8 por cada cuarto
+L 0xF1BA donde_ficha_suma
+C 0xF1BB el juego de dibujos en uso
+C 0xF1C0 su direccion de las fichas
+L 0xF1C8 donde_dibujo HL = donde esta el dibujo EF9F; A = su color
+C 0xF1CA ocho bytes por dibujo...
+C 0xF1D3 bit 2 del modo
+C 0xF1D7 ...o 32
+L 0xF1D9 donde_dibujo_suma
+C 0xF1E1 donde empiezan los dibujos
+C 0xF1EA y los colores
+C 0xF1F7 de 16 en 16, un color cada uno
+C 0xF1FB de 8 en 8, uno cada cuatro
+L 0xF204 donde_dibujo_color
+C 0xF205 el color
+L 0xF20A donde_casilla HL = la direccion en la VRAM de la casilla EF99
+C 0xF20C por nombres o por patrones?
+C 0xF215 fila x 32
+L 0xF219 donde_casilla_x32
+C 0xF220 mas la columna
+C 0xF221 desde 0x1800
+L 0xF227 donde_casilla_patrones
+C 0xF22C columna x 8
+C 0xF22B fila x 256
+L 0xF230 donde_casilla_sal
+L 0xF233 donde_sprite HL = la direccion en la VRAM del dibujo del sprite EF9D
+C 0xF23B ocho bytes
+C 0xF243 o 32, si son de 16 x 16
+L 0xF245 donde_sprite_suma
+C 0xF245 desde 0x3800
+L 0xF24C donde_sitio HL = el sitio EF9F en los patrones
+C 0xF254 de 8 en 8, ocho bytes
+C 0xF259 o 32
+L 0xF25B donde_sitio_sal
+L 0xF25E copia_segun_sentido
+C 0xF261 1: de la VRAM a la memoria
+C 0xF265 a la VRAM
+L 0xF268 copia_a_memoria Aqui empieza el resto del fuente: 11L: EX DE,HL / JP 0059H
+C 0xF268 al reves
+L 0xF26C atributos_sprite HL = 0x1B00 + 4 x sprite. En el fuente, SUB12; y EF9D, PATTNO
+C 0xF26C que sprite
+C 0xF271 cuatro bytes cada uno
+C 0xF275 la tabla de atributos
+D 0xF27B 0xF290 v_colores_sprite El color de cada sprite: 64 bytes, hasta F2BA. En el fichero caben 21, con lo que habia en la memoria
+C 0xE990 A = 1 a 8
+C 0xE993 una vez, al arrancar
+C 0xE996 A = 1 a 3
+C 0xE9B7 DE = el sonido
+C 0xE9C1 HL, la tira
+C 0xE9CC el mezclador del PSG
+C 0xE9D8 a partir de aqui suena solo
+C 0xE9E5 canal C
+C 0xE9EA canal B
+C 0xE9EF canal A
+C 0xE9FD 1: hay que pararlo
+C 0xEA00 1 o FF?
+C 0xEA04 no: suena
+C 0xEA11 el mezclador del PSG
+C 0xEA16 H.TIMI
+C 0xEA1A el ritmo...
+C 0xEA1D ...y lo que lleva
+C 0xEA23 todavia no
+C 0xEA26 la cuenta, a cero
+C 0xEA30 y lo que lleva
+C 0xEA37 la cuenta de la nota
+C 0xEA3D HL, el puntero
+C 0xEA40 la nota
+C 0xEA4E lo guarda como puntero
+C 0xEA51 y lee la primera
+C 0xEA55 7 + B: 8, 9 o 10
+C 0xEA63 la duracion...
+C 0xEA71 el puntero, en el tono del ruido
+C 0xEA7F bits 0 y 1 a 0, tonos A y B; bit 5 a 0, ruido C
+C 0xEA88 el registro de volumen del canal
+C 0xEA95 tonos A, B y C
+C 0xEAA1 el canal, desde 0...
+C 0xEAA2 ...por dos: el registro del periodo
+C 0xEAAB sigue en la tabla
+C 0xEAB3 el registro de volumen del canal
+C 0xEAB8 HL, donde estaba
+C 0xEAC0 la guarda
+C 0xEAC4 el puntero, en la nota que sigue
+C 0xEAD0 siete bytes por ficha
+C 0xEAD2 el otro canal
+C 0xEADB dos bytes por nota
+C 0xEADC la tabla de periodos
+C 0xEAE8 siete bytes por ficha
+C 0xEAEF una mas por canal
+C 0xEAF3 vuelve a haber sonido, si el gancho sigue puesto
+C 0xEAFC el puntero
+C 0xEB02 los de siempre
+C 0xED03 siempre en el mismo orden
+C 0xED06 en la memoria, una cifra por byte
+C 0xED09 en la memoria, una cifra por byte
+C 0xED0C desde la casilla EF99
+C 0xED12 desde la casilla EF99
+C 0xED15 al montar la pantalla
+C 0xED29 se recoge en 0xED38 o al salir
+C 0xED2D el ritmo...
+C 0xED2E ...y la cuenta
+C 0xED33 si
+C 0xED3E 0: por nombres
+C 0xED49 la cuenta
+C 0xED4C el paso
+C 0xED52 del 0 al 7
+C 0xED59 mira si ahi se acaba la tira
+C 0xED61 el paso, a 0
+C 0xED68 borra
+C 0xED6D que ficha le toca
+C 0xED70 ficha en curso
+C 0xED76 fila y columna
+C 0xED79 la pone
+C 0xED81 el numero de dibujo
+C 0xED87 dibujo en curso
+C 0xED90 sprite en curso
+C 0xED96 donde va
+C 0xED9E borra
+C 0xEDA3 que letra le toca
+C 0xEDA6 dibujo en curso
+C 0xEDAF la pinta
+C 0xEDB4 el paso
+C 0xEDBA la tira mas el paso
+C 0xEDC1 la casilla
+C 0xEDC4 el byte del sprite hace aqui de ficha
+C 0xEDCA menos una
+C 0xEDCE la pone y vuelve
+C 0xEDD6 la biblioteca gasta los dos
+C 0xEDE8 los 64
+C 0xEDFA el siguiente
+C 0xEE43 para devolverlos como estaban
+C 0xEE4E la de lo que se suma
+C 0xEE52 no
+C 0xEE59 la cifra
+C 0xEE5A la de la izquierda
+C 0xEE5C las seis
+C 0xEE64 para devolverlos como estaban
+C 0xEE6F la de lo que se resta
+C 0xEE74 no
+C 0xEE7B la cifra
+C 0xEE7C la de la izquierda
+C 0xEE7E las seis
+C 0xEE92 cuantas quedan
+C 0xEE98 la letra 0, un hueco
+C 0xEE9F ya no: empieza el numero
+C 0xEEA4 la columna
+C 0xEEA8 una menos
+C 0xEEB1 sigue buscando
+C 0xEEBA dibujo en curso
+C 0xEEC0 la columna
+C 0xEEC4 una menos
+C 0xEECA hasta la septima
+C 0xEECE el modo de antes
+C 0xEED7 el byte del largo no hace falta
+C 0xEEE7 la letra
+C 0xEEEC se acabo
+C 0xEEF6 letra 0
+C 0xEEFD es un signo o una cifra
+C 0xEF05 dibujo en curso
+C 0xEF0B la columna
+C 0xEF12 cabe
+C 0xEF18 la fila
+C 0xEF1A en la 23 o mas ya no baja
+C 0xEF20 el modo de antes
+C 0xEF29 cambia solo el byte bajo del puntero
+C 0xEF31 el byte bajo otra vez
+C 0xEF80 las ocho puertas trabajan con el modo de 0xEF98
+C 0xEFAC el origen
+C 0xEFB3 el destino
+C 0xEFC3 los colores
+C 0xEFCD de 8 en 8
+C 0xEFD2 de la memoria a la VRAM
+C 0xEFD9 si
+C 0xEFDF de 16 en 16?
+C 0xEFF0 nombre a la pantalla
+C 0xF002 una fila mas abajo
+C 0xF013 si no, nada
+C 0xF014 la casilla
+C 0xF025 la deja en la variable de la ficha
+C 0xF02A sentido 0
+C 0xF031 sentido 1
+C 0xF038 sentido 2
+C 0xF03E si va, nada
+C 0xF042 el destino
+C 0xF048 letra
+C 0xF053 B, su color
+C 0xF057 si
+C 0xF05F color en curso
+C 0xF063 el sentido
+C 0xF068 es una ficha
+C 0xF06F de 8 en 8
+C 0xF076 de 8 en 8
+C 0xF0A1 la otra columna
+C 0xF0AB destino menos 0x1800
+C 0xF0B8 el destino
+C 0xF0C9 el sentido
+C 0xF0D0 los colores de la ficha
+C 0xF0E2 el destino
+C 0xF0E7 B, el color
+C 0xF0EF solo los cuatro bits de abajo
+C 0xF106 el color
+C 0xF110 DE = la posicion
+C 0xF116 los atributos van seguidos
+C 0xF11A que dibujo
+C 0xF121 no
+C 0xF12C para el cuarto atributo
+C 0xF137 el color de ese dibujo
+C 0xF143 si
+C 0xF150 B, las filas
+C 0xF156 B, las columnas
+C 0xF15B ficha en curso
+C 0xF15E casilla en curso
+C 0xF165 de 8 o de 16?
+C 0xF16E la columna va en el byte alto
+C 0xF171 las columnas
+C 0xF175 de 8 o de 16?
+C 0xF17D la fila va en el byte bajo
+C 0xF182 las filas
+C 0xF19F por dos, seis veces
+C 0xF1B0 el numero sin el cuarto, por ocho
+C 0xF1B7 el numero entero, por ocho
+C 0xF1C4 mas el desplazamiento
+C 0xF1CF por ocho
+C 0xF1D8 por cuatro mas
+C 0xF1E5 el dibujo
+C 0xF1E7 otra vez el juego de dibujos
+C 0xF1F1 el numero de dibujo
+C 0xF204 mas el desplazamiento
+C 0xF20F por patrones
+C 0xF214 para la columna
+C 0xF219 por dos, cinco veces
+C 0xF227 L, fila; H, columna
+C 0xF235 que sprite
+C 0xF241 de 8 x 8
+C 0xF248 mas el desplazamiento
+C 0xF24E que sitio
+C 0xF257 de 8 en 8
+C 0xF25E el sentido
+C 0xF270 HL = el sprite
+C 0xF278 mas el desplazamiento

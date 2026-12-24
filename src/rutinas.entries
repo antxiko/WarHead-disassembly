@@ -1,0 +1,21 @@
+# Tres bibliotecas, cada una con su tabla de saltos delante; las llama el juego por ella
+0xE990   # sonido, entrada 0
+0xE993   # sonido, entrada 1
+0xE996   # sonido, entrada 2
+0xED00   # sprites y numeros, entrada 0
+0xED03   # sprites y numeros, entrada 1
+0xED06   # sprites y numeros, entrada 2
+0xED09   # sprites y numeros, entrada 3
+0xED0C   # sprites y numeros, entrada 4
+0xED0F   # sprites y numeros, entrada 5
+0xED12   # sprites y numeros, entrada 6
+0xED15   # sprites y numeros, entrada 7
+0xEF80   # graficos, entrada 0
+0xEF83   # graficos, entrada 1
+0xEF86   # graficos, entrada 2
+0xEF89   # graficos, entrada 3
+0xEF8C   # graficos, entrada 4
+0xEF8F   # graficos, entrada 5
+0xEF92   # graficos, entrada 6
+0xEF95   # graficos, entrada 7
+0xE9F3   # el gancho H.TIMI: 0xE9C8 copia el jp de 0xEAE2 a FD9F

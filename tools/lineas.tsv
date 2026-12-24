@@ -1,0 +1,6 @@
+AUTOEXEC.BAS	10	El Disk BASIC arranca este programa al encender: carga W-HEAD.BAS y lo ejecuta (la R)	Disk BASIC runs this program at power-up: it loads W-HEAD.BAS and runs it (the R)
+W-HEAD.BAS	5	Un 170 en la última dirección de la memoria, 0xFFFF, que en un MSX con la ranura de la RAM ampliada elige las subranuras: la 2 en las cuatro páginas	A 170 into the last address of memory, 0xFFFF, which on an MSX whose RAM sits in an expanded slot picks the subslots: 2 in all four pages
+W-HEAD.BAS	10	SCREEN 2 con sprites de 16 x 16 y sin el ruido de las teclas; carga la pantalla de presentación en la VRAM (la S) y espera una tecla	SCREEN 2 with 16 x 16 sprites and no key click; loads the title picture into VRAM (the S) and waits for a key
+W-HEAD.BAS	20	Sin sitio para cadenas y con la memoria del BASIC hasta 0x8FFF: de 0x9000 en adelante es del juego. Borra la pantalla	No string space, and BASIC memory up to 0x8FFF: from 0x9000 on it belongs to the game. Clears the screen
+W-HEAD.BAS	30	Carga el juego en 0x9000-0xCF78 y arranca en 0xCF6C, que copia las bibliotecas a 0xE990 y vuelve	Loads the game at 0x9000-0xCF78 and starts it at 0xCF6C, which copies the libraries to 0xE990 and returns
+W-HEAD.BAS	40	Llama al juego en 0x9A00; no vuelve	Calls the game at 0x9A00; it never returns

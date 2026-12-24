@@ -1,0 +1,1025 @@
+# Notas de War Head (MSX, Pony, 1985). L nombre, C comentario, B cabecera, D datos, F anchura
+B 0x9000 ===== EL JUEGO: 0x9000-0xC667. Las cuatro puertas =====
+L 0x9000 una_vuelta Una vuelta de la partida: mover, crear, chocar y desplazar el fondo
+C 0x9000 el cuerpo esta en 0x900C
+L 0x9003 prepara_partida Pone la pantalla de la partida: dibujos, nombres, panel y sprites
+L 0x9006 pinta_fondo Los nombres de las 12 x 11 fichas del fondo
+L 0x9009 pinta_rotulos Pinta la lista de rotulos de HL
+B 0x900C ===== UNA VUELTA DE LA PARTIDA. No espera a la interrupcion: va tan deprisa como el Z80 =====
+L 0x900C vuelta
+C 0x900C los aros (tipo 1)
+C 0x900F interruptores de los que se mueven
+C 0x9012 bit 0
+C 0x9014 los mueve
+C 0x9017 los del tipo 2
+C 0x901D bit 1
+C 0x9022 el tipo 3, la rueda verde
+C 0x9028 bit 2
+C 0x902D los disparos del jugador
+C 0x9033 bit 4
+C 0x9038 los disparos de la rueda
+C 0x903E bit 5
+C 0x9046 bit 3: el jugador
+C 0x904E bit 6: el fondo
+C 0x9053 interruptores de los que salen
+C 0x9056 bit 4: disparar
+C 0x905E bit 5: que dispare la rueda
+C 0x9066 bit 2: que salga la rueda
+C 0x906E bit 0: que salgan aros
+C 0x9076 bit 1: que salgan los del tipo 2
+C 0x907B disparos contra los aros
+C 0x907E disparos contra el tipo 2 y la rueda
+C 0x9081 fila 6 del teclado: SHIFT es el bit 0 y GRAPH el 2; a 0, apretada
+C 0x9086 TRUCO: con SHIFT y GRAPH apretadas a la vez da 0...
+C 0x9088 ...y no se mira si algo toca al jugador: es invencible
+C 0x908B el numero de vuelta, de 16 bits
+C 0x908E una mas
+B 0x9093 ===== LA PANTALLA DE LA PARTIDA =====
+L 0x9093 monta_pantalla
+C 0x9093 nombres del panel de la derecha
+C 0x9096 el rotulo WAR HEAD, arriba del panel
+C 0x9099 modo 2: por la tabla de nombres, de 8 en 8
+C 0x909B para la biblioteca de graficos
+C 0x909E nombre 0x10: una casilla negra
+C 0x90A4 la casilla (0, 0)
+C 0x90A9 24 filas
+C 0x90AB HL apunta a la fila; la columna va detras
+L 0x90AE borde_fila
+C 0x90AF la columna 0
+C 0x90B2 en negro
+C 0x90B6 y la columna 23
+C 0x90B9 en negro: son los dos bordes del campo
+C 0x90BE fila siguiente
+C 0x90C1 modo 3: por nombres, en fichas de 16 x 16
+C 0x90C6 el primer sitio donde se deja una ficha en los patrones, menos 16
+C 0x90CC una vez por tercio de la pantalla
+L 0x90CE tercio
+C 0x90CF desde la ficha 0
+C 0x90D8 cada tercio tiene 64 sitios, y los 16 primeros son del panel
+C 0x90DF 48 fichas
+L 0x90E1 copia_ficha
+C 0x90E2 los 32 bytes de patrones y los 32 de colores de una ficha a la VRAM
+C 0x90E8 ficha siguiente
+C 0x90EC sitio siguiente
+C 0x90F3 HIGH SCORE, SCORE, STAGE, LEFT, BEAM y los dos ceros de la derecha
+C 0x90F6 los pinta
+C 0x90F9 modo 5: sprites y dibujos de 16 x 16
+C 0x90FE los 64 dibujos de sprite, a la VRAM
+C 0x9101 el escudo de Pony, abajo del panel
+L 0x9105 fondo
+C 0x9105 modo 3
+C 0x910A desde la fila 0
+C 0x9111 el plano: 12 filas de 11 fichas
+C 0x9114 12 filas
+L 0x9116 fondo_fila
+C 0x9117 columna 1
+C 0x911C 11 fichas
+L 0x911E fondo_ficha
+C 0x9120 las 16 primeras son del panel
+C 0x9125 pone sus cuatro nombres
+C 0x912B dos columnas mas alla
+C 0x9135 dos filas mas abajo
+B 0x913C ===== EL FONDO SE DESPLAZA UNA FILA, Y LA QUE SALE POR ABAJO ENTRA POR ARRIBA =====
+L 0x913C mueve_fondo
+C 0x913C cada cuantas vueltas, menos una: 2
+C 0x9142 toca ya?
+C 0x9143 no
+C 0x9145 FF, que con el inc de abajo es 0
+C 0x9148 fila 0, columna 1 de la tabla de nombres
+C 0x914B el almacen de 24 x 22 nombres
+C 0x914E 1: de la VRAM a la memoria
+C 0x9153 24 filas
+L 0x9155 lee_fila
+C 0x9158 22 nombres
+C 0x915D una fila de la pantalla
+C 0x9162 una fila del almacen
+C 0x916A 2: de la memoria a la VRAM
+C 0x916F fila 1: todo una fila mas abajo
+C 0x9175 23 filas
+L 0x9177 escribe_fila
+C 0x917A 22 nombres
+C 0x918C la fila 0...
+C 0x918F ...con la que era la ultima
+L 0x9195 mueve_fondo_cuenta
+C 0x9198 una vuelta mas
+L 0x919A copia_22 22 bytes, en el sentido que diga 0xA035
+C 0x919A las columnas del campo
+C 0x919D 1, leer; 2, escribir
+C 0x91A2 lee
+C 0x91A5 escribe
+B 0x91A8 ===== MOVER A TODOS LOS DE UN TIPO. HL, su descriptor de ocho bytes =====
+L 0x91A8 mueve_tipo
+C 0x91A8 lo copia aqui para trabajar
+C 0x91AF tabla, tipo, cuantos, cada cuanto en X y en Y, y sus dos cuentas
+C 0x91B1 1: la biblioteca pinta sprites
+C 0x91B6 todavia no toca mover nada
+C 0x91BA cada cuanto se mueve de lado
+C 0x91C0 toca?
+C 0x91C3 bit 0: de lado
+C 0x91C8 FF: con el inc de abajo, 0
+L 0x91CD mira_y
+C 0x91CD cada cuanto se mueve hacia abajo
+C 0x91D3 toca?
+C 0x91D9 bit 1: hacia abajo
+L 0x91E3 mueve_todos
+C 0x91E3 cuantos hay
+C 0x91E7 el primero
+L 0x91EA mueve_uno
+C 0x91EC estado...
+C 0x91EE ...y rumbo
+C 0x91F5 y los ocho bytes que quedan, a la ficha de la biblioteca de sprites
+C 0x91FD el estado
+C 0x9200 0, libre; 4, estallando: no se mueven
+C 0x9207 1: aros
+C 0x920F 2: los de rumbo fijo
+C 0x9217 3: la rueda
+C 0x921F 5: disparos del jugador
+C 0x9227 6: disparos de la rueda
+L 0x922C pinta_uno
+C 0x922C pasa el dibujo si le toca y lo pinta
+C 0x9232 estalla?
+C 0x9236 el paso del estallido...
+C 0x923A ...y su cuenta
+C 0x923D los dos a 0: ha dado la vuelta entera
+C 0x9240 estado 1, pero...
+C 0x9245 ...en Y = 200, fuera de la pantalla: lo quitara el siguiente paso hacia abajo
+L 0x924A guarda_uno
+C 0x924E donde estaba
+C 0x925A lo devuelve a su sitio de la tabla
+C 0x925E el siguiente
+C 0x9260 las dos cuentas
+C 0x926F el descriptor, con las cuentas al dia
+B 0x9272 ===== EL MOVIMIENTO DE CADA TIPO =====
+L 0x9272 mueve_aro Tipos 1 y 3: de lado y hacia abajo por separado
+C 0x9277 le toca de lado
+C 0x927F le toca bajar
+L 0x9283 mueve_fijo Tipo 2
+C 0x9288 le toca de lado
+C 0x9290 le toca bajar
+L 0x9294 aro_x
+C 0x9297 la rueda
+C 0x9299 decide antes si da la vuelta
+L 0x929C rebota_x Cuatro puntos hacia su rumbo; en el borde, rebota
+C 0x929F el rumbo, como GTSTCK: 3, derecha; 7, izquierda; 0, recto hacia abajo
+C 0x92A6 cuatro puntos a la derecha
+C 0x92B0 cuatro a la izquierda
+L 0x92AB rebota_x_izquierda
+L 0x92B4 x_igual
+L 0x92B5 x_nueva
+C 0x92B8 de 169 en adelante, borde
+C 0x92BC menos de 8, borde
+C 0x92C0 sigue dentro
+L 0x92C1 borde
+C 0x92C1 a la derecha?
+C 0x92C8 es una bola? (un aro al que ya se le ha dado)
+C 0x92CF la animacion del rumbo contrario
+L 0x92D5 borde_derecho
+C 0x92D5 X = 168
+C 0x92DA y a la izquierda
+L 0x92DE borde_izquierdo
+C 0x92E2 una bola?
+C 0x92E9 la animacion del rumbo contrario
+L 0x92EF a_la_derecha
+C 0x92EF X = 8
+C 0x92F4 y a la derecha
+L 0x92F6 deja_rumbo
+L 0x92FA borde_recto No se llega: el que baja recto no cambia de X y nace siempre dentro
+C 0x92FD solo la bola
+C 0x9300 la animacion de bajar recto
+L 0x9307 aro_y Dos puntos hacia abajo
+C 0x930A dos puntos
+C 0x930F ha salido por abajo?
+C 0x9311 no
+C 0x9312 240 o mas es por arriba: aun no ha entrado
+C 0x9315 fuera: se queda libre
+L 0x931A fijo_x Dos puntos hacia su rumbo; si toca el borde, desaparece
+C 0x9322 a la derecha, dos
+L 0x9326 fijo_izquierda
+C 0x9328 a la izquierda, dos
+L 0x932C fijo_borde
+C 0x932D menos de 8
+C 0x9331 o de 169 en adelante
+L 0x9334 fijo_fuera
+C 0x9334 Y = 192: fuera de la pantalla
+L 0x9339 fijo_y Cuatro puntos hacia abajo
+C 0x933C cuatro puntos
+C 0x9341 ha salido?
+C 0x9344 o viene de arriba?
+C 0x9347 fuera
+L 0x934C rueda_x Una de cada ocho veces da la vuelta sin llegar al borde
+C 0x934C un numero de la tabla del azar
+C 0x934F uno de cada ocho
+C 0x9357 iba a la derecha?
+C 0x935B pues a la izquierda
+L 0x9363 rueda_a_la_derecha
+C 0x9363 pues a la derecha
+B 0x936B ===== EL JUGADOR =====
+L 0x936B mueve_jugador
+C 0x936B todavia no toca
+C 0x9372 cada cuantas vueltas se mueve, menos una: 1
+C 0x9378 le toca
+C 0x937D FF, que con el inc de abajo es 0
+L 0x9380 jugador_ficha
+C 0x9380 estado
+C 0x9386 y los ocho bytes de la ficha
+C 0x9391 le toca?
+C 0x9395 lee el mando
+C 0x9398 pinta
+C 0x939E estalla?
+C 0x93A2 el paso
+C 0x93A6 y la cuenta
+C 0x93A9 aun no ha acabado
+C 0x93AC fuera de la pantalla
+C 0x93B1 estado 0: una nave menos
+L 0x93B5 jugador_guarda
+C 0x93B5 la ficha, a su sitio
+C 0x93C9 una vuelta mas
+L 0x93CB lee_mando
+C 0x93CE solo si vuela: estado 1
+C 0x93D1 el mando 1
+C 0x93D7 si no, los cursores
+C 0x93DA lo de la ultima vez
+C 0x93DD solo hacen caso la derecha...
+C 0x93E1 ya iba a la derecha
+C 0x93E5 la nave inclinada a la derecha
+C 0x93EB desde el primer dibujo
+L 0x93EF jugador_derecha
+C 0x93F2 cuatro puntos
+L 0x93F6 mando_izquierda
+C 0x93F6 ...y la izquierda
+C 0x93FA ya iba a la izquierda
+C 0x93FE inclinada a la izquierda
+C 0x9404 desde el primer dibujo
+L 0x9408 jugador_izquierda
+C 0x940B cuatro puntos
+L 0x940F jugador_quieto
+C 0x940F cualquier otra cosa es quieto
+C 0x9413 la nave derecha
+C 0x9419 desde el primer dibujo
+L 0x941D jugador_misma_x
+L 0x9420 topes
+C 0x9420 a la derecha, 168
+L 0x9426 tope_izquierdo
+C 0x9426 a la izquierda, 8
+L 0x942C deja_x
+L 0x9430 mueve_disparo Cuatro puntos hacia arriba
+C 0x9433 le toca?
+C 0x9439 entre 192 y 239: ha salido por arriba
+C 0x9441 libre
+L 0x9446 disparo_sube
+C 0x9446 cuatro puntos
+B 0x944C ===== DISPARAR =====
+L 0x944C dispara
+C 0x944F vuela?
+C 0x9452 el boton del mando 1
+C 0x9458 o la barra
+C 0x945E suelto: el siguiente ya vale
+L 0x9463 dispara_apretado
+C 0x9463 seguia apretado del anterior?
+C 0x9467 pues no: hay que soltar para volver a disparar
+C 0x9468 (A = FF) apuntado
+C 0x946C dos disparos a la vez como mucho
+C 0x9470 sus fichas
+L 0x9473 dispara_hueco
+C 0x9473 libre?
+C 0x9477 (A = 1) en marcha
+C 0x947C donde esta el jugador
+C 0x9480 ocho puntos por encima
+C 0x9484 Y
+C 0x9486 X
+C 0x9489 cada cuanto cambia el dibujo: 0, a cada vuelta
+C 0x9491 la animacion del disparo
+C 0x9498 desde el primer dibujo
+C 0x949A sonido 3
+L 0x94A0 dispara_otro
+C 0x94A0 la ficha siguiente
+L 0x94A7 mueve_disparo_enemigo Cuatro puntos hacia abajo
+C 0x94AA le toca?
+C 0x94B0 entre 192 y 239: ha salido por abajo
+C 0x94B8 libre
+L 0x94BD disparo_baja
+C 0x94BD cuatro puntos
+L 0x94C3 dispara_rueda
+C 0x94C6 una de cada cuatro vueltas
+C 0x94C9 hay rueda? Tambien vale si esta estallando
+C 0x94CE azar
+C 0x94D2 3
+C 0x94D5 una vez de cada cuatro
+C 0x94D7 ocho disparos como mucho
+C 0x94DB sus fichas
+L 0x94DE dispara_rueda_hueco
+C 0x94DE libre?
+C 0x94E2 (A = 1) en marcha
+C 0x94E7 donde esta la rueda
+C 0x94EB ocho puntos por debajo
+C 0x94F4 cada cuanto cambia el dibujo: 1
+C 0x94FC la animacion
+C 0x9503 desde el primer dibujo
+L 0x9506 dispara_rueda_otro
+B 0x950D ===== QUIEN SALE Y CUANDO =====
+L 0x950D sale_rueda
+C 0x950D la parte alta del numero de vuelta
+C 0x9511 1
+C 0x9514 una de cada dos...
+C 0x9516 ...y cuando la baja pasa por 0: cada 512 vueltas
+C 0x951B la rueda, solo hay una
+C 0x951F todavia anda por ahi
+C 0x9521 estado 1
+C 0x9523 azar
+C 0x9528 a la derecha...
+C 0x952C ...o a la izquierda
+L 0x952E sale_rueda_pon
+C 0x9530 Y = 240: 16 puntos por encima de la pantalla
+C 0x9533 azar
+C 0x9538 X, de 32 a 159
+C 0x953E cada cuanto cambia el dibujo: 2
+C 0x9546 su animacion
+C 0x954F desde el primero
+L 0x9552 sale_aro
+C 0x9552 cada 16 vueltas
+C 0x9558 azar
+C 0x955C 1
+C 0x955F y una vez de cada dos
+C 0x9561 cinco como mucho
+C 0x9565 sus fichas
+L 0x9568 sale_aro_hueco
+C 0x9569 libre?
+C 0x956C estado 1
+C 0x956E azar
+C 0x9571 uno de cada cuatro...
+C 0x9575 ...baja recto
+L 0x9578 sale_aro_lado
+C 0x9578 los demas
+C 0x957D a la derecha
+C 0x9581 o a la izquierda
+L 0x9583 sale_aro_pon
+C 0x9585 por encima de la pantalla
+C 0x9588 azar
+C 0x958D X, de 32 a 159
+C 0x9593 cada cuanto cambia el dibujo: 4
+C 0x959B la animacion del aro
+C 0x95A2 desde el primero
+L 0x95A5 sale_aro_otro
+L 0x95AC sale_fijo
+C 0x95AF una de cada cuatro vueltas
+C 0x95B2 1
+C 0x95B6 azar
+C 0x95B9 y una vez de cada dos
+C 0x95BB dos como mucho
+C 0x95BF sus fichas
+L 0x95C2 sale_fijo_hueco
+C 0x95C3 libre?
+C 0x95C6 estado 1
+C 0x95C8 azar
+C 0x95CD a la derecha
+C 0x95D1 o a la izquierda
+L 0x95D3 sale_fijo_pon
+C 0x95D5 por encima de la pantalla
+C 0x95D8 azar
+C 0x95DD X, de 32 a 159
+C 0x95E3 cada cuanto cambia el dibujo: 0
+C 0x95EA vuelve atras...
+C 0x95F0 ...a mirar el rumbo
+C 0x95F7 el que va a la derecha
+L 0x95FC sale_fijo_izquierda
+C 0x95FC el que va a la izquierda
+L 0x95FF sale_fijo_animacion
+C 0x95FF guarda la animacion
+C 0x9602 desde el primero
+L 0x9606 sale_fijo_otro
+B 0x960D ===== LOS DISPAROS DEL JUGADOR CONTRA LOS QUE CAEN DE UN SOLO TIRO =====
+L 0x960D choca_disparos
+C 0x960D los dos del tipo 2
+C 0x9615 150 puntos
+C 0x9618 y el sonido 5
+C 0x9620 la rueda
+C 0x9626 1.000 puntos
+C 0x9629 y el sonido 4
+L 0x9632 choca_grupo B enemigos desde IX; HL, los puntos; 0xA03C, el sonido
+C 0x9636 libre o estallando: fuera
+C 0x963A los dos disparos
+L 0x9642 choca_disparo
+C 0x9646 no hay tal disparo
+C 0x9649 Y del disparo
+C 0x964C Y del enemigo
+C 0x9652 a 11 puntos o menos, arriba o abajo
+C 0x9656 y lo mismo en X
+C 0x965F a 11 puntos o menos
+C 0x9663 los siete dibujos del estallido
+C 0x966C cada cuanto cambia: 2
+C 0x9675 estado 4: estalla
+C 0x967A desde el primer dibujo
+C 0x967E Y = 240: el siguiente paso quita el disparo
+C 0x9686 los puntos
+C 0x968C y el sonido
+L 0x968F choca_otro_disparo
+C 0x9692 el otro disparo
+L 0x9697 choca_otro
+C 0x969A el enemigo siguiente
+B 0x96A0 ===== LOS DISPAROS CONTRA LOS AROS, QUE AGUANTAN DOS TIROS. Solo ellos cuentan para pasar de fase =====
+L 0x96A0 choca_aros
+C 0x96A0 cinco
+C 0x96A4 sus fichas
+L 0x96A8 choca_aro
+C 0x96AC libre o estallando
+C 0x96B1 dos disparos: se mira contra los dos aunque el primero ya le haya dado
+L 0x96B9 choca_aro_disparo
+C 0x96BD no hay tal disparo
+C 0x96C1 Y del disparo
+C 0x96C4 Y del aro
+C 0x96CA a 11 puntos o menos
+C 0x96CF y lo mismo en X
+C 0x96D8 a 11 puntos o menos
+C 0x96DD el estado
+C 0x96E0 2: ya se le habia dado (los ld de abajo no tocan Z)
+C 0x96E4 fuera el disparo
+C 0x96EA el ritmo de la bola: 2
+C 0x96EE 30 puntos
+C 0x96F1 sonido 7
+C 0x96F6 estado 2
+C 0x96F8 es el primer tiro. FALLO: tambien se llega aqui con el estado 4 si el otro disparo le da en la misma vuelta
+C 0x96FA SEGUNDO TIRO: estalla
+C 0x9704 los que faltan para pasar de fase
+C 0x9707 uno menos. FALLO: de 0 pasa a FFFF, y 0x9B4F solo mira si es 0
+C 0x970B las seis cifras de LEFT
+C 0x9710 un 1
+C 0x9714 lo resta
+C 0x9717 fila 9, columna 24 de los patrones: el panel, bajo LEFT
+C 0x971E lo pinta
+C 0x9724 el ritmo del estallido: 2
+C 0x9728 sonido 6
+C 0x972D estado 4: estalla
+C 0x972F 50 puntos
+L 0x9732 aro_tocado
+C 0x9732 cada cuanto cambia el dibujo
+C 0x9738 el estado nuevo
+C 0x973C los puntos
+C 0x9742 y el sonido
+C 0x9746 si estalla, su animacion ya esta puesta
+C 0x974A la bola: segun el rumbo
+C 0x9751 a la derecha
+L 0x9756 bola_izquierda
+C 0x9758 a la izquierda
+L 0x975F bola_recta
+C 0x975F las tres animaciones son iguales
+L 0x9762 bola_animacion
+L 0x9768 aro_empieza
+C 0x9769 desde el primer dibujo
+L 0x976C choca_aro_otro_disparo
+C 0x976F el otro disparo
+L 0x9776 choca_aro_otro
+C 0x9779 el aro siguiente
+B 0x9781 ===== LO QUE TOCA AL JUGADOR =====
+L 0x9781 choca_jugador
+C 0x9784 solo si vuela
+C 0x9787 las 21 fichas seguidas: aros, tipo 2, rueda y sus disparos
+C 0x978B 21
+L 0x978D choca_jugador_uno
+C 0x9790 libre o estallando: no hace nada
+C 0x9794 Y
+C 0x9797 la del jugador
+C 0x979D a 11 puntos o menos
+C 0x979F lejos
+C 0x97A1 X
+C 0x97AA a 11 puntos o menos
+C 0x97AE estado 4: estalla
+C 0x97B3 el estallido
+C 0x97B9 su ritmo
+C 0x97C1 desde el primer dibujo
+C 0x97C5 sonido 8
+C 0x97CA el que le ha dado sigue su camino
+L 0x97CB choca_jugador_otro
+B 0x97D3 ===== PANEL Y ROTULOS =====
+L 0x97D3 nombres_del_panel Las 8 columnas de la derecha: los nombres 0 a 63 en cada tercio
+C 0x97D3 guarda el modo
+C 0x97D7 modo 2: por nombres, de 8 en 8
+C 0x97DC fila 0
+C 0x97DE nombre 0
+C 0x97DF 24 filas
+L 0x97E1 panel_fila
+C 0x97E2 de la columna 24
+C 0x97E4 a la 31
+L 0x97E6 panel_casilla
+C 0x97E7 64 nombres por tercio
+C 0x97F5 lo escribe
+C 0x9803 el modo de antes
+L 0x9808 rotulos Lista: cuantos; y de cada uno un 0, fila, columna, color y letras
+L 0x9809 rotulo
+C 0x980D busca el 0 que acaba el anterior
+C 0x980F fila
+C 0x9811 columna
+C 0x9814 color
+C 0x981E pinta hasta el 0 siguiente
+C 0x9821 HL sigue en la lista
+L 0x9826 escudo_de_pony Las ocho piezas del escudo, en dos filas de cuatro
+C 0x982A 0xADF8: el juego de letras
+C 0x982F el color de cada pieza, el suyo
+C 0x9833 modo 0
+C 0x9836 fila 17, columna 18 de los patrones: el panel
+C 0x983C 44, 46, 48 y 50
+C 0x9842 la fila de abajo
+C 0x9847 45, 47, 49 y 51
+C 0x9851 0xAFF8: otra vez los dibujos del juego
+L 0x9857 pinta_cuatro Cuatro letras seguidas desde DE
+L 0x985D pinta_cuatro_una
+C 0x9863 la pinta
+C 0x986B columna siguiente
+L 0x9870 rotulo_del_panel WAR HEAD: las fichas 1 a 4
+C 0x9870 modo 3
+C 0x9875 fila 0, columna 24
+C 0x987B sitio 17: los 16 primeros son del panel, asi que es la ficha 1
+C 0x9881 cuatro
+L 0x9883 rotulo_del_panel_una
+C 0x9891 dos columnas mas alla
+D 0x989A 0x98D9 lista_del_panel Siete rotulos: HIGH y SCORE (un solo texto que salta de linea), SCORE, STAGE, LEFT, BEAM y dos ceros
+F 0x989A 1,1,3,13,1,3,5,1,3,5,1,3,4,1,3,4,1,3,1,1,3,1,1
+L 0x98D9 suma_puntos HL: un byte con los puntos entre 10 y seis cifras. Se llevan dos cuentas: una en binario y otra en cifras
+C 0x98DC los puntos, en binario
+C 0x98E0 con esta cuenta se miran el record y la nave de regalo
+C 0x98E4 FALLO: a los 655.360 puntos da la vuelta a 0
+C 0x98E9 las seis cifras
+C 0x98EA las de la pantalla
+C 0x98EE las suma
+C 0x98F1 fila 8, columna 0 de los patrones: el panel, bajo SCORE
+C 0x98F8 blanco
+C 0x98FD las pinta; el cero del final es fijo
+D 0x9904 0x990C piezas_del_escudo Que letra es cada una de las ocho piezas del escudo
+F 0x9904 4
+D 0x990C 0x9A00 hueco_1 Sin uso: FF 00 repetido, lo que habia en la memoria al guardar el programa
+B 0x9A00 ===== ARRANQUE: el BASIC entra aqui con A=USR(0) y ya no vuelve =====
+L 0x9A00 arranque
+C 0x9A00 FORCLR = 15
+C 0x9A05 BAKCLR y BDRCLR = 0: fondo y borde negros
+C 0x9A0B engancha el sonido
+C 0x9A0E a cero las 45 primeras variables: records, puntos, cifras
+L 0x9A14 arranque_borra
+B 0x9A18 ===== PRESENTACION =====
+L 0x9A18 presentacion
+C 0x9A19 la nave de regalo, por dar
+C 0x9A1C SCREEN 2
+C 0x9A1F a oscuras mientras pinta
+C 0x9A22 HIROFUMI INO: un rotulo suelto entre las variables
+C 0x9A28 COPYRIGHT, ALL WRITTEN BY HAPPY END, GAME DESIGN, BY y PRESS SPACE KEY
+C 0x9A2E modo 1: directo a los patrones, en fichas de 16 x 16
+C 0x9A33 fila 3, columna 12
+C 0x9A39 las fichas 1 a 4: WAR HEAD
+C 0x9A3F cuatro
+L 0x9A41 presentacion_ficha
+C 0x9A42 la pinta
+C 0x9A48 ficha siguiente
+C 0x9A4C dos columnas mas alla
+C 0x9A51 enciende la pantalla
+L 0x9A54 espera_barra
+C 0x9A54 el boton del mando 1
+C 0x9A5A o la barra
+C 0x9A5D ni uno ni otro
+C 0x9A5F SCREEN 2 otra vez
+C 0x9A62 a oscuras
+C 0x9A65 la pantalla de la partida
+C 0x9A68 el fondo
+C 0x9A6B el record
+C 0x9A71 a cero puntos y cifras (0xA009-0xA01A)
+L 0x9A77 partida_borra
+C 0x9A7B tres naves
+C 0x9A81 y sus cifras
+C 0x9A8C las pinta
+C 0x9A8F Y = 160, X = 88
+B 0x9A95 ===== UNA FASE =====
+L 0x9A95 fase
+C 0x9A95 las cifras de STAGE
+C 0x9A98 mas 1
+C 0x9A9E y en binario, que no lo lee nadie: ninguna fase es distinta de otra
+C 0x9AA5 fila 9, columna 0: el panel, bajo STAGE
+C 0x9AAB blanco
+C 0x9AB6 20: los aros que hay que romper
+C 0x9ABC siempre 20
+C 0x9ABF y sus cifras
+C 0x9ACB fila 9, columna 24: el panel, bajo LEFT
+C 0x9AD2 las pinta
+L 0x9AD5 otra_nave Tambien se vuelve aqui al perder una nave, sin tocar STAGE ni LEFT
+C 0x9AD5 la Y de las 21 fichas de enemigos
+C 0x9AD8 192: fuera de la pantalla
+C 0x9ADA de ficha en ficha
+C 0x9ADD 21
+L 0x9ADF quita_enemigos
+C 0x9AE3 los 8 disparos del jugador
+C 0x9AE7 Y = 239
+L 0x9AEB quita_disparos
+C 0x9AED X = 200
+C 0x9AF2 el jugador, en marcha
+C 0x9AF7 nave derecha
+C 0x9AFD todo se mueve
+C 0x9B02 pero no sale nadie: solo se puede disparar
+C 0x9B07 cien vueltas asi
+C 0x9B0A R#7 del PSG = 38: tres tonos y ningun ruido
+C 0x9B11 el canal C, mudo
+C 0x9B18 y ahora si: salen todos
+B 0x9B1D ===== EL BUCLE DE LA PARTIDA =====
+L 0x9B1D bucle
+C 0x9B1D una vuelta
+C 0x9B20 la nave de regalo
+C 0x9B23 ya esta dada
+C 0x9B26 1.000: son 10.000 puntos
+C 0x9B2A los puntos
+C 0x9B2E llega?
+C 0x9B32 sonido 2
+C 0x9B37 una nave mas
+C 0x9B3E y en sus cifras
+C 0x9B47 las pinta
+C 0x9B4A dada: solo hay una por partida
+L 0x9B4F bucle_fase
+C 0x9B4F el byte bajo de los que faltan
+C 0x9B53 quedan
+C 0x9B55 FASE HECHA: sonido 1
+C 0x9B5B no sale nadie
+C 0x9B5E y nada se mueve
+C 0x9B65 100: mil puntos de premio
+C 0x9B6C sus cifras
+C 0x9B83 las pinta
+C 0x9B86 espera
+C 0x9B89 a la siguiente
+L 0x9B8C bucle_jugador
+C 0x9B8C vuela o estalla?
+C 0x9B92 NAVE PERDIDA: no sale nadie (A = 0)
+C 0x9B95 los tres canales a tono
+C 0x9B9C el canal C, mudo
+C 0x9BA3 cien vueltas mas: lo que hay sigue moviendose
+C 0x9BA6 en su sitio de salida
+C 0x9BAD todo quieto
+C 0x9BB0 las cifras de BEAM
+C 0x9BB6 menos 1
+C 0x9BB9 las pinta
+C 0x9BBC y la cuenta
+C 0x9BC4 quedan naves: se sigue la fase donde estaba
+C 0x9BC7 FINAL DE PARTIDA: el record
+C 0x9BCB los puntos
+C 0x9BCF los supera?
+C 0x9BD9 los dos del binario y las siete cifras
+L 0x9BDE fin_de_partida
+C 0x9BDE SCREEN 2
+C 0x9BE4 GAME OVER
+C 0x9BEA lo ensena
+C 0x9BED espera
+C 0x9BF0 a la presentacion
+L 0x9BF3 mira_stop
+C 0x9BF3 fila 7 del teclado
+C 0x9BF8 bit 4: STOP
+C 0x9BFA suelta: otra vuelta
+B 0x9BFD ----- PAUSA con STOP -----
+L 0x9BFD pausa_suelta Espera a que la suelten
+L 0x9C06 pausa Hasta que la vuelvan a apretar
+L 0x9C0F pausa_suelta_2 y a soltar
+D 0x9C1B 0x9C82 textos_presentacion Cinco rotulos; el ^ es el simbolo (C), y el [ es un punto
+F 0x9C1B 1,1,3,28,1,3,24,1,3,11,1,3,2,1,3,15,1
+D 0x9C82 0x9C91 texto_game_over GAME OVER
+F 0x9C82 1,1,3,9,1
+B 0x9C91 ===== PIEZAS SUELTAS DEL PANEL =====
+L 0x9C91 pinta_record
+C 0x9C91 fila 1, columna 8: el panel, bajo HIGH SCORE
+C 0x9C97 blanco
+C 0x9C9C las cifras del record
+L 0x9CA2 espera Diez veces 65.536 vueltas en balde
+C 0x9CA2 diez
+L 0x9CA4 espera_otra
+L 0x9CA7 espera_vuelta
+C 0x9CA9 hasta que DE vuelve a 0
+L 0x9CAF pinta_naves
+C 0x9CAF fila 16, columna 24: el panel, bajo BEAM
+C 0x9CB5 blanco
+C 0x9CBA las cifras de las naves
+L 0x9CC0 cien_vueltas
+C 0x9CC0 100
+L 0x9CC3 cien_vueltas_una
+C 0x9CC4 una vuelta de la partida
+D 0x9CCE 0xA000 hueco_2 Sin uso: lo que habia en la memoria al guardar el programa
+B 0xA000 ===== VARIABLES Y AJUSTES =====
+D 0xA000 0xA009 v_record El record: dos bytes en binario y siete cifras. En el fichero, lo que habia en la memoria: 0x9A0E lo pone a 0
+D 0xA009 0xA012 v_puntos Los puntos entre 10: dos bytes en binario y siete cifras
+D 0xA012 0xA01B v_fase La fase: dos bytes en binario, que no lee nadie, y siete cifras
+D 0xA01B 0xA024 v_naves Las naves: un byte, dos mas y seis cifras (0xA01E)
+D 0xA024 0xA02D v_faltan Los aros que faltan: dos bytes, uno mas y seis cifras (0xA027)
+D 0xA02D 0xA041 v_trabajo Interruptores (A02D, A02E), numero de vuelta (A02F), descriptor en uso (A031-A038), boton apretado (A039), ultimo rumbo del mando (A03A), nave de regalo dada (A03B), lo que toca mover (A03C), estado y rumbo (A03D, A03E) y 1.000: los puntos entre 10 de la nave de regalo (A03F)
+F 0xA02D 1,1,2,8,1,1,1,1,1,1,w1
+D 0xA041 0xA054 texto_hirofumi_ino Una lista de un rotulo: fila 12, columna 10, color B, HIROFUMI INO
+F 0xA041 1,1,3,12,1,1
+D 0xA054 0xA05B v_sin_uso Nadie los lee
+D 0xA05B 0xA063 a_premio_fase 100: mil puntos por fase, en binario y en cifras
+F 0xA05B w1,6
+D 0xA063 0xA06A a_aros_fase 20 aros por fase, y sus cifras
+F 0xA063 1,6
+D 0xA06A 0xA071 a_naves Tres naves, y sus cifras
+F 0xA06A 1,6
+D 0xA071 0xA077 a_uno Un 1 en seis cifras
+D 0xA077 0xA09F a_tipos Un descriptor por tipo (1, 2, 3, 5 y 6): tabla, tipo, cuantos a la vez, cada cuanto se mueve de lado y hacia abajo (menos 1) y sus dos cuentas
+F 0xA077 w1,6,w1,6,w1,6,w1,6,w1,6
+D 0xA09F 0xA0A7 a_ritmos Cada cuanto se mueven el jugador (1) y el fondo (2), con sus cuentas; y las mascaras del azar: aros, tipo 2, rueda y disparos de la rueda
+F 0xA09F 2,2,4
+D 0xA0A7 0xA10F a_animaciones Trece tiras de ocho sprites; FF, vuelta a empezar: aro; bola a la derecha, a la izquierda y recta; tipo 2 a la derecha y a la izquierda; rueda; nave recta, a la derecha y a la izquierda; disparo; disparo de la rueda y estallido
+F 0xA0A7 8
+D 0xA10F 0xA11D a_ritmos_dibujo Cada cuantas vueltas cambia el dibujo (menos 1): aro, bola, tipo 2, rueda, disparo, disparo de la rueda y estallido
+F 0xA10F w1
+D 0xA11D 0xA139 a_puntos Los puntos entre 10 en binario y en seis cifras: primer tiro a un aro (30), segundo (50), tipo 2 (150) y rueda (1.000)
+F 0xA11D 7
+D 0xA139 0xA1BD plano_del_fondo 12 filas de 11 fichas de 16 x 16
+F 0xA139 11
+D 0xA1BD 0xA28F v_enemigos Las 21 fichas de enemigos, de diez bytes: estado, rumbo, Y, X, ritmo, cuenta, animacion (dos), paso y numero de sprite. 8 de aros (se usan 5), 4 del tipo 2 (se usan 2), 1 de la rueda y 8 de sus disparos
+F 0xA1BD 10
+D 0xA28F 0xA299 v_jugador La ficha del jugador
+D 0xA299 0xA2E9 v_disparos Las de sus disparos: 8 (se usan 2)
+F 0xA299 10
+D 0xA2E9 0xA4F9 v_nombres Almacen de 24 x 22 nombres para desplazar el fondo. Guarda lo de una partida jugada antes de grabar el programa
+F 0xA2E9 22
+D 0xA4F9 0xADF8 hueco_3 Sin uso: lo que habia en la memoria al guardar el programa
+B 0xADF8 ===== LETRAS =====
+D 0xADF8 0xAE00 cabecera_letras 1 ficha de 16 x 16 y 13 grupos de cuatro letras; donde empiezan las fichas (AE00), las letras (AE40) y los colores (AFE0)
+F 0xADF8 2,w3
+D 0xAE00 0xAE40 letras_ficha_vacia La unica ficha: patrones y colores a 11
+F 0xAE00 32
+D 0xAE40 0xAFE0 letras 52 dibujos de 8 x 8: cuatro huecos, cifras, letras, . ! ? (C) y las ocho piezas del escudo de Pony
+F 0xAE40 8
+D 0xAFE0 0xAFED letras_colores Un color por cada cuatro letras: blanco; el escudo, rojo
+D 0xAFED 0xAFF8 hueco_4 Sin uso: lo que habia en la memoria
+B 0xAFF8 ===== DIBUJOS DEL JUEGO =====
+D 0xAFF8 0xB000 cabecera_dibujos 48 fichas y 64 sprites; donde empiezan las fichas (B000), los sprites (BC00) y sus colores (C400)
+F 0xAFF8 2,w3
+D 0xB000 0xBC00 fichas 48 fichas de 16 x 16: 32 bytes de patrones y 32 de colores. Hay ocho dibujadas: 1 a 4, el rotulo; 5 a 8, el fondo. De la 9 a la 19, negro liso (FF y 10), y la 0 y de la 20 a la 47, todo a 11: sin uso
+F 0xB000 32
+D 0xBC00 0xC400 sprites 64 sprites de 16 x 16. Dibujados, del 0 al 43; los demas, todo a 11
+F 0xBC00 32
+D 0xC400 0xC440 sprites_colores Un color por sprite
+F 0xC400 16
+D 0xC440 0xC668 hueco_5 Sin uso: lo que habia en la memoria al guardar el programa
+C 0x9003 salta a la rutina, que asi puede cambiar de sitio
+C 0x9006 el fondo entero, de una vez
+C 0x9009 los usa tambien la presentacion
+C 0x901F HL sigue apuntando al descriptor
+C 0x902A la mueve y la pinta
+C 0x9035 suben
+C 0x9040 bajan
+C 0x9048 lee el mando y lo pinta
+C 0x9050 una fila cada tres vueltas
+C 0x9058 si puede
+C 0x9060 si la hay
+C 0x9068 si le toca
+C 0x9070 si hay sitio
+C 0x9078 si hay sitio
+C 0x908F de el salen los ritmos de quien sale
+C 0x90A1 ficha en curso
+C 0x90A6 fila y columna en curso
+C 0x90AE la columna, de 23 a 0
+C 0x90B1 la biblioteca gasta HL
+C 0x90BD vuelta a la fila
+C 0x90BF hasta la 23
+C 0x90C9 (cada tercio le suma 16)
+C 0x90CE las 48 fichas gastan B
+C 0x90D2 ficha 0
+C 0x90D5 el sitio donde se quedo
+C 0x90DC el primero libre de este tercio
+C 0x90ED otra ficha
+C 0x90F0 la cuenta de tercios
+C 0x90F1 el tercio siguiente
+C 0x9107 fichas de 16 x 16 por la tabla de nombres
+C 0x910B fila
+C 0x910E la parte alta del numero de ficha
+C 0x9119 de vuelta al borde izquierdo
+C 0x911E que ficha
+C 0x9122 ficha en curso
+C 0x9128 la columna
+C 0x912D la siguiente del plano
+C 0x912F las once
+C 0x9132 la fila
+C 0x9139 las doce
+C 0x9147 apuntado
+C 0x9150 el sentido
+C 0x9155 la copia gasta los tres
+C 0x9160 HL, la pantalla
+C 0x9166 DE, el almacen
+C 0x9168 las 24
+C 0x916C el sentido
+C 0x9172 desde el principio del almacen
+C 0x9183 DE, la pantalla
+C 0x9188 HL, el almacen
+C 0x918A las 23
+C 0x9192 la ultima del almacen
+C 0x91AE para devolverlo al acabar
+C 0x91B7 lo que toca mover
+C 0x91BD su cuenta
+C 0x91C5 apuntado
+C 0x91CA la cuenta
+C 0x91D0 su cuenta
+C 0x91D6 lo de antes...
+C 0x91DB ...mas esto
+C 0x91E0 la cuenta
+C 0x91E6 B lleva la cuenta de los que quedan
+C 0x91EB para devolver la ficha
+C 0x91F0 los dos juntos
+C 0x91F4 el tercer byte: Y
+C 0x91FB diez bytes en total
+C 0x9202 solo los estados 1 y 2
+C 0x9204 el tipo de todos los de esta tabla
+C 0x9242 ya no estalla
+C 0x9247 la Y de la ficha en curso
+C 0x924F el estado
+C 0x9251 y el rumbo
+C 0x9257 los otros ocho
+C 0x925C HL, la ficha que sigue
+C 0x9263 la de lado
+C 0x9267 y la de bajar
+C 0x9268 donde estaba el descriptor
+C 0x927A lo mismo, el bit 1
+C 0x928B el bit 1
+C 0x929C H, X; L, Y
+C 0x92AB a la izquierda?
+C 0x92B5 la X de la ficha en curso
+C 0x92C4 3, a la derecha
+C 0x92CB 2, tocado
+C 0x92D2 cambia de tira sin volver al primer dibujo
+C 0x92F1 en el borde justo
+C 0x92F6 el rumbo nuevo
+C 0x9307 la Y
+C 0x9316 el estado
+C 0x931D el rumbo
+C 0x9326 7, a la izquierda
+C 0x932C la X nueva
+C 0x9336 la Y va delante de la X
+C 0x9348 el estado
+C 0x9351 las otras siete, como los aros
+C 0x935D cambia el rumbo y se mueve
+C 0x9365 cambia el rumbo y se mueve
+C 0x936F la cuenta
+C 0x937A como en los enemigos, bit 0
+C 0x9383 estado y rumbo
+C 0x9394 0: no se mira el mando
+C 0x93B2 el jugador ya no esta
+C 0x93B8 estado y rumbo
+C 0x93BE la Y, la X y lo demas
+C 0x93D6 0: el mando esta quieto
+C 0x93E4 apuntado
+C 0x93E8 la tira
+C 0x93EC el paso
+C 0x93EF la X
+C 0x93FD apuntado
+C 0x9401 la tira
+C 0x9408 la X
+C 0x9410 ya estaba quieto
+C 0x9416 la tira
+C 0x941D no cambia
+C 0x942C la X de la ficha en curso
+C 0x9436 la Y
+C 0x943B aun no ha salido
+C 0x9448 la Y nueva
+C 0x945C apretado
+C 0x945F boton suelto
+C 0x9478 estado 1
+C 0x9487 a la ficha del disparo
+C 0x949C a sonar
+C 0x94A4 hasta dos
+C 0x94BF la Y nueva
+C 0x94CD no hay
+C 0x94E3 estado 1
+C 0x94EA la Y de la rueda
+C 0x94EF Y
+C 0x94F1 X
+C 0x9506 diez bytes por ficha
+C 0x950A hasta ocho
+C 0x9515 por ahora no
+C 0x951A por ahora no
+C 0x9520 una rueda cada vez
+C 0x9526 par o impar
+C 0x9532 la Y
+C 0x953B la X
+C 0x954D la tira
+C 0x9557 no toca
+C 0x9560 esta vez no
+C 0x9564 B, cuantas fichas se miran
+C 0x956A ocupada
+C 0x9583 el rumbo
+C 0x9587 la Y
+C 0x9590 la X
+C 0x95A0 la tira
+C 0x95A8 diez bytes por ficha
+C 0x95A9 hasta cinco
+C 0x95B1 no toca
+C 0x95BA esta vez no
+C 0x95BE B, cuantas fichas se miran
+C 0x95C4 ocupada
+C 0x95D3 el rumbo
+C 0x95D7 la Y
+C 0x95E0 la X
+C 0x95F2 y de vuelta
+C 0x95F3 a la derecha
+C 0x9601 la tira
+C 0x9609 diez bytes por ficha
+C 0x960A hasta dos
+C 0x9611 las fichas del tipo 2
+C 0x961D los choques
+C 0x9622 la ficha de la rueda
+C 0x962E los choques
+C 0x9632 los disparos gastan B
+C 0x9633 el estado
+C 0x963E las fichas de los disparos
+C 0x9643 el estado del disparo
+C 0x9654 lejos
+C 0x9661 lejos
+C 0x9666 la tira
+C 0x966F el ritmo
+C 0x9672 y la cuenta, a punto de cambiar
+C 0x9680 la Y del disparo
+C 0x9683 y la X, por si acaso
+C 0x9689 el sonido de este grupo
+C 0x9694 los que quedan
+C 0x969D otro enemigo
+C 0x96A9 el estado
+C 0x96B5 las fichas de los disparos
+C 0x96BA el estado del disparo
+C 0x96CC lejos
+C 0x96DA lejos
+C 0x96E7 y la X, por si acaso
+C 0x96F3 apuntado para luego
+C 0x96FD la tira
+C 0x9703 los puntos
+C 0x9708 de 16 bits
+C 0x971A fila y columna
+C 0x972A apuntado para luego
+C 0x9735 la cuenta, a punto de cambiar
+C 0x973F el que toco
+C 0x9756 7, izquierda
+C 0x9762 la tira
+C 0x9773 hasta dos (no llega con djnz)
+C 0x977D hasta cinco
+C 0x9781 el estado del jugador
+C 0x9792 no hay nadie
+C 0x97A9 X del enemigo
+C 0x97B0 el del jugador
+C 0x97B6 la tira
+C 0x97BE ritmo y cuenta
+C 0x97C2 el paso
+C 0x97CB diez bytes por ficha
+C 0x97D0 las 21
+C 0x97E9 fila y columna en curso
+C 0x97F0 nombre en curso
+C 0x97FC nombre siguiente
+C 0x97FD las ocho
+C 0x97FF fila siguiente
+C 0x9801 las 24
+C 0x9808 cuantos
+C 0x9809 cpir gasta BC
+C 0x981C guarda por donde va
+C 0x9829 guarda el modo
+C 0x982C byte bajo del puntero al juego de dibujos
+C 0x9839 fila y columna
+C 0x983F las cuatro de arriba
+C 0x9844 columna 26: una fila mas abajo del panel
+C 0x984A las cuatro de abajo
+C 0x985A la parte alta, a 0
+C 0x985E que pieza
+C 0x986D las cuatro
+C 0x9878 fila 0
+C 0x987E ficha en curso
+C 0x9884 la pone
+C 0x988B la siguiente
+C 0x9893 la columna
+C 0x9897 las cuatro
+C 0x98DD el primer byte
+C 0x98E8 y detras, las cifras
+C 0x9A15 45
+C 0x9A25 pinta los dos grupos de textos
+C 0x9A36 fila y columna
+C 0x9A3C ficha en curso
+C 0x9A4F las cuatro
+C 0x9A56 GTTRIG da FF si esta apretado
+C 0x9A78 18
+C 0x9A7E las que quedan
+C 0x9A92 la ficha del jugador
+C 0x9AA1 una mas
+C 0x9AB3 las pinta
+C 0x9AEF la ficha siguiente
+C 0x9AFA la tira
+C 0x9AFF los siete interruptores
+C 0x9B0E el mezclador del PSG
+C 0x9B15 R#10
+C 0x9B1A los que salen
+C 0x9B30 no
+C 0x9B3B las que quedan
+C 0x9B44 mas uno
+C 0x9B61 los puntos
+C 0x9B78 fila y columna
+C 0x9B80 las de los puntos
+C 0x9B99 el mezclador del PSG
+C 0x9BA0 R#10
+C 0x9BA9 la ficha del jugador
+C 0x9BC0 las que quedan
+C 0x9BD1 no: el record se queda
+C 0x9BE7 lo pinta
+C 0x9C02 bit 4, STOP
+C 0x9C04 sigue apretada
+C 0x9C0D sigue suelta
+C 0x9C16 sigue apretada
+C 0x9C18 y se sigue donde estaba
+C 0x9C94 fila y columna
+C 0x9C9F pinta y vuelve
+C 0x9CAC las diez
+C 0x9CB2 fila y columna
+C 0x9CBD pinta y vuelve
+C 0x9CC3 la vuelta gasta HL
+C 0x9CCB hasta 0

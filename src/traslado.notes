@@ -1,0 +1,9 @@
+# Notas del final de W-HEAD1.BIN: el traslado
+B 0xCF68 ===== EL FINAL DEL FICHERO: BLOAD con ,R entra en 0xCF6C =====
+D 0xCF68 0xCF6C hueco_6 Sin uso: lo que habia en la memoria
+L 0xCF6C traslado
+C 0xCF6C las tres bibliotecas, tal como vienen en el fichero
+C 0xCF6F donde trabajan. Con unidad de disco ahi esta la memoria del Disk BASIC, que se pierde
+C 0xCF72 2.304 bytes
+C 0xCF77 vuelve al BASIC, que sigue con la linea 40
+D 0xCF78 0xCF79 byte_final Sin uso

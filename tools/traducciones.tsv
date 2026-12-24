@@ -1,0 +1,16 @@
+9C1B	COPYRIGHT © 1985 BY PONY INC.	Copyright © 1985, Pony Inc.	COPYRIGHT © 1985 BY PONY INC.
+9C1B	ALL WRITTEN BY HAPPY END	Todo escrito por HAPPY END	ALL WRITTEN BY HAPPY END
+9C1B	GAME DESIGN	Diseño del juego	GAME DESIGN
+9C1B	BY	por	BY
+9C1B	PRESS SPACE KEY	Pulsa la barra espaciadora	PRESS SPACE KEY
+A041	HIROFUMI INO	Hirofumi Ino	HIROFUMI INO
+989A	HIGH    SCORE	Récord	HIGH    SCORE
+989A	SCORE	Puntos	SCORE
+989A	STAGE	Fase	STAGE
+989A	LEFT	Quedan (aros por romper)	Left (rings still to break)
+989A	BEAM	Naves (literalmente, «rayo»)	Ships (literally, "beam")
+989A	0	0	0
+989A	0	0	0
+9C82	GAME OVER	Fin de la partida	GAME OVER
+9904	PONYCA (dibujo)	PONYCA, la marca de Pony	PONYCA, Pony's brand
+EF35	11L: EX DE,HL / JP 0059H / ; / SUB12: LD A,(PATTNO) / PUSH DE / LD L,A / LD H,0 / ADD HL,	Resto del programa fuente en ensamblador	Leftover of the assembler source
